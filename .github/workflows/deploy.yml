@@ -26,6 +26,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # A static export needs these two routes marked static; the line is not allowed in the normal build.
+      - run: sed -i '1i export const dynamic = "force-static";' app/robots.ts app/sitemap.ts
       - run: npm run build
         env:
           GITHUB_PAGES: "true"
