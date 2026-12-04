@@ -1,17 +1,20 @@
 import { FAQ } from "@/lib/site";
 
+/** Every answer in view: nothing to open. */
 export default function Faq() {
   return (
-    <section id="questions" className="faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" className="giant" data-rise>
-        Questions
-      </h2>
+    <section id="questions" className="answers" aria-labelledby="faq-title">
+      <div className="answers__head">
+        <p className="kick">Before you ask</p>
+        <h2 id="faq-title">
+          Straight answers, <em>nothing hidden.</em>
+        </h2>
+      </div>
       <div>
         {FAQ.map((f) => (
-          <details key={f.q} name="faq">
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
+          <p key={f.q}>
+            <strong>{f.q}</strong> {f.a}
+          </p>
         ))}
       </div>
     </section>

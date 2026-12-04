@@ -248,11 +248,12 @@ export default function Work() {
 
   return (
     <section id="work" className="work" aria-labelledby="work-title">
-      <div className="work__head" data-rise>
-        <h2 id="work-title" className="giant">
-          One screen for <em>your whole hospital.</em>
+      <div className="work__head">
+        <p className="kick">See it working</p>
+        <h2 id="work-title">
+          Try a <em>real one.</em>
         </h2>
-        <p>Appointments, lab, pharmacy and billing in one place. Try it: it works.</p>
+        <p>A working demo we made for a hospital. Send a request from the phone and follow it on the dashboard.</p>
       </div>
 
       {/* the header steps aside while this is under it */}
@@ -438,13 +439,13 @@ export default function Work() {
       </div>
 
       <div className="hd__foot">
-        <p>A working demo with sample patients and prices. Yours is designed around how your hospital runs.</p>
+        <p>A working demo with sample patients and prices. Yours is designed around how your business runs.</p>
         <a
           className="pill pill--blue"
           href="#contact"
           onClick={() => window.dispatchEvent(new CustomEvent("nexora:prefill", { detail: { kind: "both" } }))}
         >
-          Build this for my hospital
+          Build one for me
         </a>
       </div>
     </section>

@@ -8,16 +8,16 @@ const display = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], di
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name}: hospital websites and patient apps`, template: `%s | ${SITE.name}` },
+  title: { default: `${SITE.name}: websites and apps`, template: `%s | ${SITE.name}` },
   description: SITE.description,
   applicationName: SITE.name,
   openGraph: {
-    title: `${SITE.name}: hospital websites and patient apps`,
+    title: `${SITE.name}: websites and apps`,
     description: SITE.description,
     type: "website",
     siteName: SITE.name,
   },
-  twitter: { card: "summary_large_image", title: `${SITE.name}: hospital websites and patient apps`, description: SITE.description },
+  twitter: { card: "summary_large_image", title: `${SITE.name}: websites and apps`, description: SITE.description },
 };
 
 export const viewport: Viewport = {

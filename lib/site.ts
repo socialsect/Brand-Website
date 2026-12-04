@@ -7,12 +7,12 @@ export const SITE = {
   /** Cal.com / Calendly link */
   booking: "" as string,
   name: "Nexora",
-  tagline: "We build hospital websites and patient apps.",
+  tagline: "We build websites and apps.",
   // Placeholder until the client confirms the real domain + mailbox.
   email: "hello@nexora.studio",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://nexora.studio",
   description:
-    "Nexora designs and builds websites and mobile apps for hospitals and clinics: appointments, reports, billing and more.",
+    "Nexora designs and builds websites and mobile apps for businesses: online shops, bookings, payments and more.",
 } as const;
 
 export const RAIL = [
@@ -90,7 +90,7 @@ export const CONCEPTS = [
 export const FAQ = [
   {
     q: "What do you build?",
-    a: "Websites, patient apps and staff dashboards for hospitals, clinics, labs and pharmacies.",
+    a: "Websites, online shops, mobile apps and the dashboards your team uses to run them.",
   },
   {
     q: "How long does a project take?",
@@ -101,7 +101,7 @@ export const FAQ = [
     a: "Every project is quoted from its scope. Fill in the brief and we reply with a quote and a timeline.",
   },
   {
-    q: "How is patient data handled?",
+    q: "How is customer data handled?",
     a: "Privacy rules differ by country, so we agree which ones apply to you before we design anything, and plan sign-in and staff access around them.",
   },
   {
@@ -139,9 +139,9 @@ export const BRIEF = {
 } as const;
 
 export const NAV = [
-  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Demo", href: "#work" },
   { label: "How we work", href: "#process" },
-  { label: "Work", href: "#work" },
   { label: "Questions", href: "#questions" },
   { label: "Contact", href: "#contact" },
 ] as const;
