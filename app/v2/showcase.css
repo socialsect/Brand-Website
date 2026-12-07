@@ -1,0 +1,91 @@
+/* statement */
+.v2 .sy { padding: 18svh var(--edge); background: var(--paper); color: var(--ink); }
+.v2 .sy.on { height: 320svh; padding-block: 0; }
+.v2 .on .sy-pin { position: sticky; top: 0; display: grid; align-content: center; height: 100svh; }
+.v2 .sy-line { max-width: 1500px; margin-inline: auto; font-size: min(7.4vw, 11svh); font-weight: 500; font-stretch: 80%; line-height: 1.12; letter-spacing: -0.035em; text-align: center; text-wrap: balance; }
+.sy-pic { display: inline-block; width: 1.9em; height: 0.82em; border-radius: 99px; background: center / cover; vertical-align: -0.06em; }
+
+/* work */
+.v2 .wk { overflow: hidden; padding: clamp(90px, 16svh, 180px) var(--edge); background: #0a0a09; color: var(--paper); }
+.wk header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 9svh; }
+.v2 .wk h2 { max-width: 9em; font-size: clamp(3rem, 7vw, 6rem); font-weight: 500; font-stretch: 80%; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance; }
+.v2 .wk header p { max-width: 24em; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.5; color: #c4c1b9; }
+.wk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4vw; align-items: start; }
+.wk-col { display: grid; gap: 9svh; }
+.v2 .wk-card { margin: 0; }
+.wk-shot { position: relative; container-type: inline-size; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 22px; background: #1c1c1a; }
+.wk-col:nth-child(1) .wk-card:nth-child(2) .wk-shot, .wk-col:nth-child(2) .wk-card:nth-child(1) .wk-shot { aspect-ratio: 5 / 4; }
+.wk-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a little website sitting on each photograph */
+.wk-ui { position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 2cqw 4cqw; padding: 4.5cqw; border-radius: 14px; background: var(--paper); color: var(--ink); }
+.wk-ui b { grid-column: 1 / -1; font-size: max(0.8rem, 2.4cqw); font-weight: 700; }
+.wk-ui strong { font-size: 6.2cqw; font-weight: 500; font-stretch: 80%; line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.wk-ui span { padding: 0.75em 1.2em; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: max(0.75rem, 2.3cqw); font-weight: 600; white-space: nowrap; }
+.wk-pace .wk-ui span, .wk-kiln .wk-ui span { background: var(--signal); color: var(--ink); }
+.wk-card figcaption { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 20px; padding-top: 20px; }
+.v2 .wk h3 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 500; font-stretch: 85%; letter-spacing: -0.025em; }
+.wk figcaption span { font-size: 0.95rem; color: #c4c1b9; }
+.v2 .wk figcaption p { grid-column: 1 / -1; color: #c4c1b9; line-height: 1.5; }
+@media (hover: hover) {
+  .wk-photo { transition: filter 0.5s; }
+  .wk-ui { transition: translate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .wk-card:hover .wk-ui { translate: 0 -10px; }
+  .wk-card:hover .wk-photo { filter: saturate(1.25) brightness(1.08); }
+}
+
+/* stacking services */
+.v2 .sk { padding: clamp(90px, 16svh, 180px) var(--edge); background: var(--paper); color: var(--ink); }
+.v2 .sk h2 { margin-bottom: 7svh; font-size: clamp(3rem, 7vw, 6rem); font-weight: 500; font-stretch: 80%; line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance; }
+.v2 .sk ol { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.sk-face { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; padding: 20px; border-radius: 28px; background: var(--ink); color: var(--paper); transform-origin: 50% 0; }
+.sk-card:nth-child(2) .sk-face { background: var(--signal); color: var(--ink); }
+.sk-card:nth-child(3) .sk-face { background: #ddd9d0; color: var(--ink); }
+.sk-card:nth-child(4) .sk-face { background: #1d35d8; color: #f1f2f6; }
+.sk-words { display: flex; flex-direction: column; gap: 20px; padding: clamp(6px, 2vw, 28px); }
+.v2 .sk h3 { font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 500; font-stretch: 80%; line-height: 0.98; letter-spacing: -0.035em; }
+.v2 .sk-words p { max-width: 20em; font-size: clamp(1.15rem, 1.8vw, 1.6rem); font-weight: 500; line-height: 1.3; }
+.v2 .sk-words ul { display: grid; gap: 10px; margin: auto 0 0; padding: 0; list-style: none; font-size: clamp(1rem, 1.3vw, 1.2rem); line-height: 1.4; }
+.sk-pic { position: relative; min-height: 280px; overflow: hidden; border-radius: 16px; }
+.sk-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 761px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .sk-card { position: sticky; top: calc(6svh + var(--i) * 22px); }
+  .sk-face { height: 76svh; }
+  .v2 .sk ol { gap: 14svh; }
+}
+
+@media (max-width: 760px) {
+  .v2 .sy-line { font-size: min(10.5vw, 6.6svh); }
+  .wk-grid { grid-template-columns: minmax(0, 1fr); gap: 7svh; }
+  .wk-col { gap: 7svh; }
+  .wk-shot, .wk-col .wk-card .wk-shot { aspect-ratio: 4 / 5 !important; }
+  .wk-ui { grid-template-columns: 1fr; justify-items: start; }
+  .sk-face { grid-template-columns: minmax(0, 1fr); }
+  .sk-pic { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+}
+
+@media (min-width: 2000px) and (min-height: 1000px) {
+  .v2 .sy-line { max-width: 2100px; }
+  .v2 .wk h2, .v2 .sk h2 { font-size: 8.5rem; }
+  .v2 .wk header p, .v2 .wk figcaption p, .wk figcaption span, .v2 .sk-words ul { font-size: 1.5rem; }
+  .v2 .sk h3 { font-size: 6.5rem; }
+  .v2 .sk-words p { font-size: 2.2rem; }
+}
+
+/* the travelling full stop */
+.fs { display: inline-block; width: 0.17em; height: 0.17em; margin-left: 0.04em; border-radius: 50%; background: var(--signal); }
+.fs[data-tone="ink"] { background: var(--ink); }
+.dotted .fs { background: transparent; }
+.fs-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fs-fly { position: fixed; z-index: 40; inset: 0; width: 100vw; height: 100lvh; overflow: visible; pointer-events: none; opacity: 0; color: var(--signal); }
+.fs-fly[data-tone="ink"] { color: var(--ink); }
+.fs-fly :is(ellipse, line) { fill: currentColor; stroke: none; }
+.fs-fly line { stroke: currentColor; stroke-linecap: round; }
+.fs-fly circle { fill: none; stroke: currentColor; stroke-width: 2px; }
+
+/* the close opens out of the travelling dot */
+.fin.on { position: relative; z-index: 3; height: 240svh; margin-top: -100svh; pointer-events: none; }
+.fin.on .close { position: sticky; top: 0; height: 100svh; min-height: 0; pointer-events: auto; clip-path: circle(0); }
+/* the planner's paper carries on underneath while the circle opens over it */
+.plan { position: relative; }
+.v2:has(.fin.on) .plan::after { content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 140svh; background: var(--paper); }
