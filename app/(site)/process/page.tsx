@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Draft from "@/components/draft/Draft";
+import { SITE } from "@/lib/site";
+import Process from "../../v2/pages/Process";
 
-export const metadata: Metadata = { title: "Process", description: "How a project runs and what you receive." };
+export const metadata: Metadata = { title: "How we work", description: "From the first conversation to launch day: what we do, what you do and what you get.", alternates: { canonical: `${SITE.url}/process` } };
 
 export default function Page() {
-  return <Draft page="process" />;
+  return <Process />;
 }

@@ -7,8 +7,8 @@ import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 
 const LAYERS = [
-  { id: "web", word: "Websites", img: "laptop", alt: "A bright desk by a window at sunset", line: "Look like the obvious choice before anyone calls.", items: ["Business and brand websites", "Online stores and payments", "Booking and contact forms", "Pages your team can update"] },
-  { id: "app", word: "Apps", img: "phone", alt: "A woman smiling at her phone in a cafe", line: "Be one tap away on your customer's home screen.", items: ["iPhone and Android apps", "Customer accounts and sign-in", "Dashboards for your team", "Updates after launch"] },
+  { id: "web", word: "Websites", img: "design", alt: "A website design system on a studio monitor", line: "Look like the obvious choice before anyone calls.", items: ["Business and brand websites", "Online stores and payments", "Booking and contact forms", "Pages your team can update"] },
+  { id: "app", word: "Apps", img: "apps", alt: "A hand holding a phone full of apps", line: "Be one tap away on your customer's home screen.", items: ["iPhone and Android apps", "Customer accounts and sign-in", "Dashboards for your team", "Updates after launch"] },
 ];
 
 /** The camera flies into the full stop after a word, and the dot becomes the next room. */
@@ -88,7 +88,7 @@ export default function Dive() {
             <p className="pitch">{line}</p>
             <ul>{items.map((t) => <li key={t}><span>{t}</span></li>)}</ul>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/work/us/${img}.webp`)} alt={alt} />
+            <img src={asset(`/work/web/${img}.webp`)} alt={alt} />
           </div>
         ))}
         <div className="face both">

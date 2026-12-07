@@ -4,11 +4,11 @@ import { Stop } from "./Dot";
 import gsap from "gsap";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { SITE } from "@/lib/site";
+import { to } from "./to";
 
-export default function End() {
+export default function End({ ask }: { ask?: string }) {
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function End() {
         <svg className="swoosh" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
           <path d="M10 70C180 20 330 110 500 70S820 10 990 55" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
         </svg>
-        <a className="seal" href="#plan" aria-label="Start a project">
+        <a className="seal" href={ask ?? to("/contact")} aria-label="Start a project">
           <svg viewBox="0 0 200 200" aria-hidden="true">
             <path id="round" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0" fill="none" />
             <text><textPath href="#round" textLength="470">Websites and apps. Tell us your idea.</textPath></text>
@@ -86,9 +86,12 @@ export default function End() {
         </a>
         <nav aria-label="More">
           <b>{SITE.name}</b>
-          <Link href="/services">Services</Link>
-          <Link href="/process">How we work</Link>
-          <Link href="/contact">Contact</Link>
+          <a href={to("/services")}>Services</a>
+          <a href={to("/samples")}>Work</a>
+          <a href={to("/process")}>Process</a>
+          <a href={to("/contact")}>Contact</a>
+          <a href={to("/privacy")}>Privacy</a>
+          <a href={to("/terms")}>Terms</a>
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
         </nav>
       </footer>

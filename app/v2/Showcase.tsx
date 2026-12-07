@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Fragment, useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
+import { to } from "./to";
 
 const photo = (name: string) => asset(`/work/us/${name}.webp`);
 
@@ -20,10 +21,10 @@ const WORK = [
 ];
 
 const SERVICES = [
-  { title: "Websites", line: "The first impression, done properly.", items: ["Design made for your brand", "Pages your team can edit", "Set up to be found on Google"], img: "laptop", alt: "A laptop on a bright desk by a window" },
-  { title: "Online stores", line: "Buying in a few easy taps.", items: ["Clear product pages", "Secure checkout", "Orders and stock in one place"], img: "shop", alt: "Handmade vases arranged on a table" },
-  { title: "Mobile apps", line: "A place on your customer's home screen.", items: ["iPhone and Android", "Sign-in and accounts", "Notifications that help"], img: "phone", alt: "A woman smiling at her phone in a cafe" },
-  { title: "Dashboards", line: "Run the day from one screen.", items: ["Bookings and customers", "Roles for your staff", "Reports you can read at a glance"], img: "reception", alt: "A reception desk where staff look after guests" },
+  { id: "websites", title: "Websites", line: "The first impression, done properly.", items: ["Design made for your brand", "Pages your team can edit", "Set up to be found on Google"], img: "design", alt: "A website design system on a studio monitor" },
+  { id: "stores", title: "Online stores", line: "Buying in a few easy taps.", items: ["Clear product pages", "Secure checkout", "Orders and stock in one place"], img: "testing", alt: "Someone trying a store on a phone beside a laptop" },
+  { id: "apps", title: "Mobile apps", line: "A place on your customer's home screen.", items: ["iPhone and Android", "Sign-in and accounts", "Notifications that help"], img: "apps", alt: "A hand holding a phone full of apps" },
+  { id: "dashboards", title: "Dashboards", line: "Run the day from one screen.", items: ["Bookings and customers", "Roles for your staff", "Reports you can read at a glance"], img: "dashboard", alt: "A dashboard with charts open on a laptop" },
 ];
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -115,7 +116,7 @@ export function Work() {
           <div key={col} className="wk-col">
             {WORK.filter((_, i) => i % 2 === col).map((w) => (
               <figure key={w.id} className={`wk-card wk-${w.id}`}>
-                <div className="wk-shot">
+                <a className="wk-shot" href={to(`/samples#${w.id}`)} aria-label={`${w.name}, ${w.kind} concept`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img className="wk-photo" src={photo(w.img)} alt="" loading="lazy" />
                   <div className="wk-ui" aria-hidden="true">
@@ -123,7 +124,7 @@ export function Work() {
                     <strong>{w.head}</strong>
                     <span>{w.act}</span>
                   </div>
-                </div>
+                </a>
                 <figcaption>
                   <h3>{w.name}</h3>
                   <span>{w.kind} · Concept</span>
@@ -134,6 +135,7 @@ export function Work() {
           </div>
         ))}
       </div>
+      <p className="wk-more"><a href={to("/samples")}>See all the work</a></p>
     </section>
   );
 }
@@ -171,10 +173,11 @@ export function Stack() {
                 <h3>{s.title}</h3>
                 <p>{s.line}</p>
                 <ul>{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+                <a className="sk-go" href={to(`/services#${s.id}`)}>Try {s.title.toLowerCase()}</a>
               </div>
               <div className="sk-pic">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo(s.img)} alt={s.alt} loading="lazy" />
+                <img src={asset(`/work/web/${s.img}.webp`)} alt={s.alt} loading="lazy" />
               </div>
             </div>
           </li>

@@ -27,9 +27,9 @@ const FAQ = [
 ];
 
 const SHOTS = [
-  { build: "A website", img: "plan-web", alt: "A laptop showing an online store on a wooden desk" },
-  { build: "A mobile app", img: "plan-app", alt: "Hands using a map app on a phone outdoors" },
-  { build: "Both", img: "plan-both", alt: "A person holding a phone in front of a laptop, with coffee" },
+  { build: "A website", img: "design", alt: "A website design system on a studio monitor" },
+  { build: "A mobile app", img: "apps", alt: "A hand holding a phone full of apps" },
+  { build: "Both", img: "testing", alt: "Someone checking a phone against a laptop" },
 ];
 
 const ASK = [
@@ -135,7 +135,7 @@ export function Plan() {
         <div className="shots">
           {SHOTS.map(({ build, img, alt }) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={img} src={asset(`/work/us/${img}.webp`)} alt={alt} aria-hidden={pick.build !== build} className={pick.build === build ? "is-on" : undefined} />
+            <img key={img} src={asset(`/work/web/${img}.webp`)} alt={alt} aria-hidden={pick.build !== build} className={pick.build === build ? "is-on" : undefined} />
           ))}
         </div>
       </div>

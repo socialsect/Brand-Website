@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Draft from "@/components/draft/Draft";
+import { SITE } from "@/lib/site";
+import Home from "../v2/Home";
 
-export const metadata: Metadata = { description: "We build websites and apps for your business." };
+export const metadata: Metadata = { alternates: { canonical: SITE.url } };
 
 export default function Page() {
-  return <Draft page="home" />;
+  return <Home />;
 }

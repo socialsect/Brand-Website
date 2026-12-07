@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import { useEffect, useRef } from "react";
 import { SITE } from "@/lib/site";
 import { Stop } from "./Dot";
+import { to } from "./to";
 import Trio from "./Trio";
 
 const KEYS = [14, 14, 13, 12, 8];
@@ -123,7 +124,12 @@ export default function Hero() {
           <section className="screen" aria-label="Introduction">
             <header className="bar">
               <b>{SITE.name}</b>
-              <a href={`mailto:${SITE.email}`}>Start a project</a>
+              <nav aria-label="Pages">
+                <a href={to("/services")}>Services</a>
+                <a href={to("/samples")}>Work</a>
+                <a href={to("/process")}>Process</a>
+                <a href={to("/contact")}>Start a project</a>
+              </nav>
             </header>
             <h1 aria-label="We build websites and apps.">
               {LINES.map((line, i) => (

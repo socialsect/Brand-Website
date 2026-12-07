@@ -6,6 +6,10 @@ export const SITE = {
   whatsapp: "" as string,
   /** Cal.com / Calendly link */
   booking: "" as string,
+  /** A form service address (Formspree, Basin and the like). Empty: the contact form opens the visitor's email app. */
+  formEndpoint: "" as string,
+  /** Google Analytics 4 measurement ID, e.g. G-XXXXXXXXXX. Empty: nothing is tracked. */
+  gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   name: "Nexora",
   tagline: "We build websites and apps.",
   // Placeholder until the client confirms the real domain + mailbox.
