@@ -1,11 +1,11 @@
 import { Stop } from "./Dot";
 import { asset } from "@/lib/asset";
 
-const ROOMS = [["pool", "Infinity pool"], ["dining", "Dinner outside"], ["coast", "Coast drives"]];
+const ROOMS = [["tile-spa", "The spa"], ["tile-terrace", "Terrace"], ["tile-boat", "Boat trips"]];
 const ARRIVALS = [["Lucas Reed", "Garden room", "3 nights"], ["Mia Foster", "Pool villa", "1 night"], ["Noah Brooks", "Sea view room", "4 nights"]];
 
 /* eslint-disable @next/next/no-img-element */
-const Photo = ({ name, alt = "" }: { name: string; alt?: string }) => <img src={asset(`/work/us/${name}.webp`)} alt={alt} />;
+const Photo = ({ name, alt = "" }: { name: string; alt?: string }) => <img src={asset(`/work/art/${name}.svg`)} alt={alt} />;
 
 /** One booking told on three screens: seen on the laptop, made on the phone, received at the front desk. */
 export default function Trio() {
@@ -22,7 +22,7 @@ export default function Trio() {
           <div className="t-laptop">
             <div className="t-lid">
               <div className="t-ui t-web">
-                <Photo name="hotel" />
+                <Photo name="moor-noon" />
                 <div className="t-top"><b>Moorings</b><span>Rooms</span><span>Dining</span><span>Spa</span></div>
                 <strong>Wake up to the ocean.</strong>
                 <em>Book your stay</em>
@@ -35,7 +35,7 @@ export default function Trio() {
           <div className="t-phone">
             <div className="t-ui t-app">
               <div className="t-clock"><b>9:41</b><i /></div>
-              <div className="t-shot"><Photo name="pool" /></div>
+              <div className="t-shot"><Photo name="tile-suite" /></div>
               <strong>Ocean suite</strong>
               <span>Moorings, Friday to Sunday</span>
               <p className="t-sum"><span>2 nights</span><b>$640</b></p>

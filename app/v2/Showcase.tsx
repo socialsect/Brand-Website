@@ -6,25 +6,26 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Fragment, useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 import { to } from "./to";
+import { pic } from "./pic";
 
-const photo = (name: string) => asset(`/work/us/${name}.webp`);
+const photo = (name: string) => asset(`/work/art/${name}.svg`);
 
 /* a string is words; { img } is a photograph that opens up between them */
-const SAY = ["Your", "customers", "judge", "you", "on", "a", "screen", { img: "phone" }, "before", "they", "ever", "walk", "in.", "So", "we", "make", "that", "screen", { img: "hotel" }, "the", "best", "thing", "they", "see", "all", "day."];
+const SAY = ["Your", "customers", "judge", "you", "on", "a", "screen", { img: "moor-night" }, "before", "they", "ever", "walk", "in.", "So", "we", "make", "that", "screen", { img: "ember-window" }, "the", "best", "thing", "they", "see", "all", "day."];
 
 /* sample projects: every one is a concept until real work replaces it */
 const WORK = [
-  { id: "moor", name: "Moorings", kind: "Hotel website", img: "hotel", head: "Wake up by the water.", act: "Check dates", note: "Rooms, rates and booking in three taps." },
-  { id: "pace", name: "Pace", kind: "Fitness app", img: "fitness", head: "Your next class is at 6.", act: "Reserve", note: "Classes, memberships and reminders in one app." },
-  { id: "kiln", name: "Kiln & Co", kind: "Online store", img: "shop", head: "Made by hand. Shipped by us.", act: "Shop new", note: "A store the owner can restock from a phone." },
-  { id: "haven", name: "Haven", kind: "Real estate website", img: "home", head: "Come home to the view.", act: "Book a tour", note: "Listings that sell the feeling, then the facts." },
+  { id: "moor", name: "Moorings", kind: "Hotel website", img: "moor-pool", head: "Wake up by the water.", act: "Check dates", note: "Rooms, rates and booking in three taps." },
+  { id: "pace", name: "Pace", kind: "Fitness app", img: "pace-weights", head: "Your next class is at 6.", act: "Reserve", note: "Classes, memberships and reminders in one app." },
+  { id: "kiln", name: "Kiln & Co", kind: "Online store", img: "kiln-shelf", head: "Made by hand. Shipped by us.", act: "Shop new", note: "A store the owner can restock from a phone." },
+  { id: "haven", name: "Haven", kind: "Real estate website", img: "haven-room", head: "Come home to the view.", act: "Book a tour", note: "Listings that sell the feeling, then the facts." },
 ];
 
 const SERVICES = [
-  { id: "websites", title: "Websites", line: "The first impression, done properly.", items: ["Design made for your brand", "Pages your team can edit", "Set up to be found on Google"], img: "design", alt: "A website design system on a studio monitor" },
-  { id: "stores", title: "Online stores", line: "Buying in a few easy taps.", items: ["Clear product pages", "Secure checkout", "Orders and stock in one place"], img: "testing", alt: "Someone trying a store on a phone beside a laptop" },
-  { id: "apps", title: "Mobile apps", line: "A place on your customer's home screen.", items: ["iPhone and Android", "Sign-in and accounts", "Notifications that help"], img: "apps", alt: "A hand holding a phone full of apps" },
-  { id: "dashboards", title: "Dashboards", line: "Run the day from one screen.", items: ["Bookings and customers", "Roles for your staff", "Reports you can read at a glance"], img: "dashboard", alt: "A dashboard with charts open on a laptop" },
+  { id: "websites", title: "Websites", line: "The first impression, done properly.", items: ["Design made for your brand", "Pages your team can edit", "Set up to be found on Google"], img: "/work/real/whisper2.webp", alt: "The Whisper feedback web app, from our studio" },
+  { id: "stores", title: "Online stores", line: "Buying in a few easy taps.", items: ["Clear product pages", "Secure checkout", "Orders and stock in one place"], img: "checkout", alt: "A shop checkout on a phone, and the paid order" },
+  { id: "apps", title: "Mobile apps", line: "A place on your customer's home screen.", items: ["iPhone and Android", "Sign-in and accounts", "Notifications that help"], img: "phone-route", alt: "A sample tour booking app on a phone" },
+  { id: "dashboards", title: "Dashboards", line: "Run the day from one screen.", items: ["Bookings and customers", "Roles for your staff", "Reports you can read at a glance"], img: "/work/real/dash2.webp", alt: "A client dashboard from our studio, open on the welcome screen" },
 ];
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,7 +178,7 @@ export function Stack() {
               </div>
               <div className="sk-pic">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset(`/work/web/${s.img}.webp`)} alt={s.alt} loading="lazy" />
+                <img src={pic(s.img)} alt={s.alt} loading="lazy" />
               </div>
             </div>
           </li>

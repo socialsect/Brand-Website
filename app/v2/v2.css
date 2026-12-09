@@ -432,3 +432,9 @@ body:has(.v2)::after { display: none; }
   .seal { width: 340px; }
   .seal span { font-size: 1.8rem; }
 }
+
+/* the real team, under "One team, from first sketch to launch" */
+.crew { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(6px, 0.8vw, 12px); max-width: min(92vw, 1200px); }
+.crew img { width: clamp(48px, 6.4vw, 104px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; }
+.crew img:nth-child(even) { translate: 0 14px; }
+@media (max-width: 760px) { .crew img { width: 15vw; } .crew img:nth-child(even) { translate: none; } }

@@ -100,11 +100,11 @@ export default function Draw() {
                 ))}
               </defs>
               <svg x="6" y="72" width="988" height="388" viewBox="0 0 988 388">
-                <image href={asset("/work/us/hotel.webp")} width="988" height="388" preserveAspectRatio="xMidYMid slice" />
+                <image href={asset("/work/art/moor-dusk.svg")} width="988" height="388" preserveAspectRatio="xMidYMid slice" />
                 <rect width="988" height="388" fill="url(#dusk)" />
               </svg>
-              {[[24, "pool"], [347, "dining"], [670, "coast"]].map(([x, img]) => (
-                <image key={img} href={asset(`/work/us/${img}.webp`)} x={x} y="480" width="306" height="136" preserveAspectRatio="xMidYMid slice" clipPath={`url(#t${x})`} />
+              {[[24, "sunbed"], [347, "oysters"], [670, "wine"]].map(([x, img]) => (
+                <image key={img} href={asset(`/work/art/tile-${img}.svg`)} x={x} y="480" width="306" height="136" preserveAspectRatio="xMidYMid slice" clipPath={`url(#t${x})`} />
               ))}
             </Svg>
             <Svg layer="words">

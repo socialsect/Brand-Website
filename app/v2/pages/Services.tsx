@@ -1,4 +1,4 @@
-import { asset } from "@/lib/asset";
+import { pic } from "../pic";
 import { to } from "../to";
 import { Shell, Title } from "../ui";
 import { Stop } from "../Dot";
@@ -24,9 +24,9 @@ export default function Services() {
           </nav>
         </div>
         <div className="pg-strip" aria-hidden="true">
-          {["design", "code", "apps", "dashboard"].map((n) => (
+          {["/work/real/dash.webp", "code-seats", "/work/real/whisper.webp", "design-kiln"].map((n) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={n} src={asset(`/work/web/${n}.webp`)} alt="" />
+            <img key={n} src={pic(n)} alt="" />
           ))}
         </div>
       </section>

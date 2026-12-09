@@ -4,7 +4,7 @@ import { useState } from "react";
 import { asset } from "@/lib/asset";
 import { to } from "../to";
 
-const photo = (n: string) => asset(`/work/us/${n}.webp`);
+const photo = (n: string) => asset(`/work/art/${n}.svg`);
 
 const Img = ({ n }: { n: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
@@ -24,14 +24,14 @@ export function SiteDemo() {
         <div className="dm-page">
           <p className="dm-nav"><b>Moorings</b><span>Rooms</span><span>Dining</span><span>Visit</span></p>
           <div className="dm-hero">
-            <Img n="hotel" />
+            <Img n="moor-pier" />
             <strong>Wake up by the water.</strong>
             <em>Check dates</em>
           </div>
           <div className="dm-trio">
-            <p><Img n="pool" /><span>The pool</span></p>
-            <p><Img n="dining" /><span>Dinner</span></p>
-            <p><Img n="coast" /><span>The coast</span></p>
+            <p><Img n="tile-lap" /><span>The pool</span></p>
+            <p><Img n="tile-table" /><span>Dinner</span></p>
+            <p><Img n="tile-cove" /><span>The coast</span></p>
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@ export function StoreDemo() {
   return (
     <div className="dm dm-card">
       <p className="dm-bar"><b>Kiln &amp; Co</b><span key={count} className="dm-count">Cart {count}</span></p>
-      <div className="dm-shot"><Img n="shop" /></div>
+      <div className="dm-shot"><Img n="kiln-box" /></div>
       <ul className="dm-list">
         {GOODS.map((g, i) => (
           <li key={g.name}>
@@ -86,7 +86,7 @@ export function AppDemo() {
       ) : (
         <>
           <p className="dm-bar"><b>Pace</b><span>Today</span></p>
-          <div className="dm-shot"><Img n="fitness" /></div>
+          <div className="dm-shot"><Img n="pace-track" /></div>
           <strong>Strength class</strong>
           <div className="dm-times" role="group" aria-label="Class time">
             {CLASSES.map((t) => <button key={t} type="button" aria-pressed={t === time} onClick={() => setTime(t)}>{t}</button>)}
@@ -131,10 +131,10 @@ export function DeskDemo() {
 }
 
 const GOALS = [
-  { goal: "find me and get in touch", pick: "A website", why: "It is the first thing people look for, and the page your ads and search results lead to.", need: "website", img: "design" },
-  { goal: "buy without calling me", pick: "An online store", why: "Products, checkout and stock in one place, open all night.", need: "store", img: "testing" },
-  { goal: "come back again and again", pick: "A mobile app", why: "Worth it once you have regulars who book or order often.", need: "app", img: "apps" },
-  { goal: "stop calling my staff to ask", pick: "A dashboard", why: "One screen your team shares, in place of notebooks and group chats.", need: "dashboard", img: "dashboard" },
+  { goal: "find me and get in touch", pick: "A website", why: "It is the first thing people look for, and the page your ads and search results lead to.", need: "website", img: "web-route" },
+  { goal: "buy without calling me", pick: "An online store", why: "Products, checkout and stock in one place, open all night.", need: "store", img: "web-kiln" },
+  { goal: "come back again and again", pick: "A mobile app", why: "Worth it once you have regulars who book or order often.", need: "app", img: "phone-haven" },
+  { goal: "stop calling my staff to ask", pick: "A dashboard", why: "One screen your team shares, in place of notebooks and group chats.", need: "dashboard", img: "board-route" },
 ];
 
 /** Finish one sentence and the page names the thing to build. */
@@ -151,7 +151,7 @@ export function Chooser() {
       </div>
       <div className="ch-answer" role="status" key={g.pick}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(`/work/web/${g.img}.webp`)} alt="" />
+        <img src={asset(`/work/art/${g.img}.svg`)} alt="" />
         <h3>{g.pick}</h3>
         <p>{g.why}</p>
         <a className="pg-btn" href={to(`/contact?need=${g.need}`)}>Start with this</a>

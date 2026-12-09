@@ -1,5 +1,5 @@
 import { Instrument_Sans } from "next/font/google";
-import { asset } from "@/lib/asset";
+import { pic } from "./pic";
 import { SITE } from "@/lib/site";
 import Dot, { Stop } from "./Dot";
 import End from "./End";
@@ -12,11 +12,11 @@ import "./inner.css";
 export const sans = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--v2-sans" });
 
 export const PAGES = [
-  { name: "Home", path: "/", img: "devs" },
-  { name: "Services", path: "/services", img: "apps" },
-  { name: "Work", path: "/samples", img: "design" },
-  { name: "Process", path: "/process", img: "sketch" },
-  { name: "Contact", path: "/contact", img: "talk" },
+  { name: "Home", path: "/", img: "/work/team/gurshan.webp" },
+  { name: "Services", path: "/services", img: "/work/team/swapnil.webp" },
+  { name: "Work", path: "/samples", img: "/work/team/jinny.webp" },
+  { name: "Process", path: "/process", img: "/work/team/fatima.webp" },
+  { name: "Contact", path: "/contact", img: "/work/team/yagyanshi.webp" },
 ];
 
 /** The whole site's menu, on the browser's own popover so it needs no script. */
@@ -33,7 +33,7 @@ export function Menu({ here }: { here?: string }) {
             <a key={p.path} href={to(p.path)} aria-current={here === p.path ? "page" : undefined} style={{ ["--n" as string]: i }}>
               <span>{p.name}</span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(`/work/web/${p.img}.webp`)} alt="" loading="lazy" />
+              <img src={pic(p.img)} alt="" loading="lazy" />
             </a>
           ))}
         </nav>

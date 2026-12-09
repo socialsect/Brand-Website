@@ -27,9 +27,9 @@ const FAQ = [
 ];
 
 const SHOTS = [
-  { build: "A website", img: "design", alt: "A website design system on a studio monitor" },
-  { build: "A mobile app", img: "apps", alt: "A hand holding a phone full of apps" },
-  { build: "Both", img: "testing", alt: "Someone checking a phone against a laptop" },
+  { build: "A website", img: "web-haven", alt: "A sample real estate website in a browser" },
+  { build: "A mobile app", img: "phone-pace", alt: "A sample fitness app on a phone" },
+  { build: "Both", img: "devices", alt: "The same website on a laptop and a phone" },
 ];
 
 const ASK = [
@@ -119,7 +119,7 @@ export function Faq() {
   );
 }
 
-/** Three choices, with a photograph that follows the first; the button writes the email. */
+/** Three choices, with a picture that follows the first; the button writes the email. */
 export function Plan() {
   const root = useDrawn(arrive);
   const [pick, setPick] = useState<Record<string, string>>({ build: "A website", size: "Five to ten screens", when: "In one to three months" });
@@ -135,7 +135,7 @@ export function Plan() {
         <div className="shots">
           {SHOTS.map(({ build, img, alt }) => (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={img} src={asset(`/work/web/${img}.webp`)} alt={alt} aria-hidden={pick.build !== build} className={pick.build === build ? "is-on" : undefined} />
+            <img key={img} src={asset(`/work/art/${img}.svg`)} alt={alt} aria-hidden={pick.build !== build} className={pick.build === build ? "is-on" : undefined} />
           ))}
         </div>
       </div>

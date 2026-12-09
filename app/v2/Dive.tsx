@@ -6,9 +6,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 
+/* the people behind every project, from the team page of our studio */
+const CREW = ["harshul", "roshan", "vimlesh", "krish", "sushant"];
+
 const LAYERS = [
-  { id: "web", word: "Websites", img: "design", alt: "A website design system on a studio monitor", line: "Look like the obvious choice before anyone calls.", items: ["Business and brand websites", "Online stores and payments", "Booking and contact forms", "Pages your team can update"] },
-  { id: "app", word: "Apps", img: "apps", alt: "A hand holding a phone full of apps", line: "Be one tap away on your customer's home screen.", items: ["iPhone and Android apps", "Customer accounts and sign-in", "Dashboards for your team", "Updates after launch"] },
+  { id: "web", word: "Websites", img: "design-moor", alt: "A design system with type, colours, buttons and two phone screens", line: "Look like the obvious choice before anyone calls.", items: ["Business and brand websites", "Online stores and payments", "Booking and contact forms", "Pages your team can update"] },
+  { id: "app", word: "Apps", img: "notify", alt: "Class reminders arriving on a phone lock screen", line: "Be one tap away on your customer's home screen.", items: ["iPhone and Android apps", "Customer accounts and sign-in", "Dashboards for your team", "Updates after launch"] },
 ];
 
 /** The camera flies into the full stop after a word, and the dot becomes the next room. */
@@ -88,7 +91,7 @@ export default function Dive() {
             <p className="pitch">{line}</p>
             <ul>{items.map((t) => <li key={t}><span>{t}</span></li>)}</ul>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset(`/work/web/${img}.webp`)} alt={alt} />
+            <img src={asset(`/work/art/${img}.svg`)} alt={alt} />
           </div>
         ))}
         <div className="face both">
@@ -99,6 +102,12 @@ export default function Dive() {
               <g key={t}><circle cx={30 + i * 180} cy="24" r="7" /><text x={30 + i * 180} y="60" textAnchor="middle">{t}</text></g>
             ))}
           </svg>
+          <div className="crew">
+            {CREW.map((n) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={n} src={asset(`/work/team/${n}.webp`)} alt="" loading="lazy" />
+            ))}
+          </div>
         </div>
       </div>
     </section>

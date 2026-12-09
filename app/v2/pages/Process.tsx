@@ -1,13 +1,13 @@
-import { asset } from "@/lib/asset";
+import { pic } from "../pic";
 import { Stop } from "../Dot";
 import { Shell, Title } from "../ui";
 import Road from "./Road";
 
 const STEPS = [
-  { title: "We talk", when: "Week 1", we: "Ask how customers find you today and what eats up your team’s day.", you: "Tell us about a normal week.", get: "A short written plan and a quote.", img: "talk", note: "“Most of our bookings still come by phone.”" },
-  { title: "We design", when: "Weeks 2 and 3", we: "Draw every screen with your colors, your photos and your words.", you: "Look, comment and approve.", get: "A design you can click through.", img: "wireframe", note: "Home, rooms, booking: approved" },
-  { title: "We build", when: "Weeks 4 to 6", we: "Turn the design into a working site or app, a piece at a time.", you: "Try it on your own phone.", get: "A private link that updates as we go.", img: "code", note: "Preview link updated today" },
-  { title: "We test", when: "Week 7", we: "Check it on small phones, large screens, slow networks and keyboards.", you: "Send us anything that feels wrong.", get: "A list of what was checked and fixed.", img: "testing", note: "Booking tried on iPhone and Android" },
+  { title: "We talk", when: "Week 1", we: "Ask how customers find you today and what eats up your team’s day.", you: "Tell us about a normal week.", get: "A short written plan and a quote.", img: "/work/team/studio.webp", note: "A first call, no slides" },
+  { title: "We design", when: "Weeks 2 and 3", we: "Draw every screen with your colors, your photos and your words.", you: "Look, comment and approve.", get: "A design you can click through.", img: "review", note: "Home, rooms, booking: approved" },
+  { title: "We build", when: "Weeks 4 to 6", we: "Turn the design into a working site or app, a piece at a time.", you: "Try it on your own phone.", get: "A private link that updates as we go.", img: "code-book", note: "Preview link updated today" },
+  { title: "We test", when: "Week 7", we: "Check it on small phones, large screens, slow networks and keyboards.", you: "Send us anything that feels wrong.", get: "A list of what was checked and fixed.", img: "tests", note: "Booking tried on iPhone and Android" },
   { title: "We launch", when: "Week 8", we: "Connect your web address, go live and show your team around.", you: "Tell your customers.", get: "The code, the accounts and a walkthrough.", img: "launch", note: "Your site is live" },
 ];
 
@@ -43,7 +43,7 @@ export default function Process() {
             </div>
             <figure className="pr-pic">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(`/work/web/${s.img}.webp`)} alt="" loading="lazy" />
+              <img src={pic(s.img)} alt="" loading="lazy" />
               <figcaption aria-hidden="true">{s.note}</figcaption>
             </figure>
           </section>

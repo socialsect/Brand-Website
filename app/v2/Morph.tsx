@@ -7,9 +7,9 @@ import { useEffect, useRef } from "react";
 import { asset } from "@/lib/asset";
 
 const SITES = [
-  { name: "Moorings", kind: "a hotel", img: "hotel", line: "Wake up to the ocean.", act: "Book your stay", links: ["Rooms", "Dining", "Spa"], tiles: [["pool", "Infinity pool"], ["dining", "Dinner outside"], ["coast", "Coast drives"]] },
-  { name: "Ember Table", kind: "a restaurant", img: "dining", line: "Dinner by candlelight.", act: "Reserve a table", links: ["Menu", "Wine", "Visit"], tiles: [["shop", "Our tableware"], ["phone", "Brunch"], ["pool", "Private events"]] },
-  { name: "Haven", kind: "a real estate agency", img: "home", line: "Find the home you'll love.", act: "Tour this home", links: ["Buy", "Rent", "Sell"], tiles: [["laptop", "Home offices"], ["coast", "By the coast"], ["pool", "With a pool"]] },
+  { name: "Moorings", kind: "a hotel", img: "moor-dawn", glow: "#e9b48c", line: "Wake up to the ocean.", act: "Book your stay", links: ["Rooms", "Dining", "Spa"], tiles: [["pool", "Infinity pool"], ["dinner", "Dinner outside"], ["drive", "Coast drives"]] },
+  { name: "Ember Table", kind: "a restaurant", img: "ember-table", glow: "#7a3a24", line: "Dinner by candlelight.", act: "Reserve a table", links: ["Menu", "Wine", "Visit"], tiles: [["cups", "Our tableware"], ["brunch", "Brunch"], ["events", "Private events"]] },
+  { name: "Haven", kind: "a real estate agency", img: "haven-hill", glow: "#8fa58a", line: "Find the home you'll love.", act: "Tour this home", links: ["Buy", "Rent", "Sell"], tiles: [["desk", "Home offices"], ["shore", "By the coast"], ["garden", "With a garden"]] },
 ];
 
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
@@ -77,7 +77,7 @@ export default function Morph() {
     <section ref={root} className="morph" aria-label="One design, every screen">
       <div className="pin">
         {SITES.map((s) => (
-          <div key={s.name} className="glow" style={{ backgroundImage: `url(${asset(`/work/us/${s.img}-glow.webp`)})` }} aria-hidden="true" />
+          <div key={s.name} className="glow" style={{ backgroundColor: s.glow }} aria-hidden="true" />
         ))}
         <header>
           <h2>
@@ -96,7 +96,7 @@ export default function Morph() {
               {SITES.map((s) => (
                 <article key={s.name} className="site">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="back" src={asset(`/work/us/${s.img}.webp`)} alt="" />
+                  <img className="back" src={asset(`/work/art/${s.img}.svg`)} alt="" />
                   <div className="nav">
                     <b>{s.name}</b>
                     <ul>{s.links.map((l) => <li key={l}>{l}</li>)}</ul>
@@ -108,7 +108,7 @@ export default function Morph() {
                     {s.tiles.map(([img, label]) => (
                       <figure key={label}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={asset(`/work/us/${img}.webp`)} alt="" />
+                        <img src={asset(`/work/art/tile-${img}.svg`)} alt="" />
                         <figcaption>{label}</figcaption>
                       </figure>
                     ))}
