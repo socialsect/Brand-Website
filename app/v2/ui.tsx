@@ -12,11 +12,11 @@ import "./inner.css";
 export const sans = Instrument_Sans({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--v2-sans" });
 
 export const PAGES = [
-  { name: "Home", path: "/", img: "moor-dusk" },
-  { name: "Services", path: "/services", img: "/work/real/dash.webp" },
-  { name: "Work", path: "/samples", img: "moor-room" },
-  { name: "Process", path: "/process", img: "/work/team/studio.webp" },
-  { name: "Contact", path: "/contact", img: "/work/team/founder.webp" },
+  { name: "Home", path: "/", img: "/work/web/devs.webp" },
+  { name: "Services", path: "/services", img: "/work/web/apps.webp" },
+  { name: "Work", path: "/samples", img: "/work/web/design.webp" },
+  { name: "Process", path: "/process", img: "/work/web/sketch.webp" },
+  { name: "Contact", path: "/contact", img: "/work/web/talk.webp" },
 ];
 
 /** The whole site's menu, on the browser's own popover so it needs no script. */
